@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartAttend - Student Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+</head>
+<body>
+  <!-- Animated Background Shapes -->
+  <div class="bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header">
+      <div class="logo-section">
+        <div class="logo-icon icon-user"></div>
+        <h1 class="main-title">SmartAttend</h1>
+      </div>
+      <div class="student-info">
+        <h2 id="studentName" class="student-name">Welcome, {{ student_name }}!</h2>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Live Camera Section -->
+      <div class="camera-section">
+        <div class="section-header">
+          <span class="section-icon icon-camera"></span>
+          <h3 class="section-title">Live Camera Feed</h3>
+        </div>
+
+        <div class="camera-container">
+          <div id="cameraPlaceholder" class="camera-placeholder">
+            <div class="camera-placeholder-icon icon-camera"></div>
+            <p>Starting camera...</p>
+          </div>
+          <!-- Live camera feed from Flask app -->
+          <img id="cameraFeed" class="camera-video hidden" src="/video_feed" alt="Live Camera Feed">
+        </div>
+
+        <button id="markAttendanceBtn" class="btn-primary" onclick="markAttendance()">
+          Mark Attendance
+        </button>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <!-- Attendance Status -->
+        <div class="sidebar-card">
+          <div class="section-header">
+            <span class="section-icon icon-calendar"></span>
+            <h3 class="section-title">Attendance Status</h3>
+          </div>
+
+          <div id="attendanceStatus" class="status-indicator status-not-marked">
+            <div class="status-content">
+              <span class="status-icon icon-x"></span>
+              <div>
+                <p class="status-text">Not Marked</p>
+                <p class="status-date">Today: <span id="currentDate"></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logout Button -->
+        <button class="btn-logout" onclick="logout()">
+          <span class="icon-logout"></span>
+          Logout
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/student.js') }}?v={{ range(1, 10000) | random }}"></script>
+</body>
+</html>

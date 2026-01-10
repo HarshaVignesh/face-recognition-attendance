@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend - Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Dark Theme Background - Matching Index */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* Main Container */
+        .dashboard {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Header - Matching Index Style */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: #38bdf8; /* cyan accent - matching index */
+        }
+
+        .logo-icon {
+            width: 28px; 
+            height: 28px;
+            margin-right: 8px;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #22d3ee, #3b82f6, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        /* Logout Button - Gradient Red/Pink */
+        .btn-logout {
+            background: linear-gradient(90deg, #ef4444, #ec4899);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239,68,68,0.5);
+        }
+
+        .btn-logout::before {
+            content: "🚪";
+            font-size: 1rem;
+        }
+
+        /* Main Content Layout - Two Column */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Left Column - Analytics Cards */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Analytics Grid - Glassmorphism Cards */
+        .analytics {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Right Column - Table */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card {
+            background: #1e293bcc; /* semi-transparent */
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px); /* glassmorphism */
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card.present .card-icon::before { content: "✅"; }
+        .card.students .card-icon::before { content: "🎓"; }
+        .card.rate .card-icon::before { content: "📊"; }
+
+        .card h2 {
+            font-size: 2.5rem;
+            margin: 0;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .card p {
+            margin-top: 0.5rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* Table Section - Glassmorphism */
+        .table-section {
+            background: #1e293bcc; /* semi-transparent */
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px); /* glassmorphism */
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-icon::before { 
+            content: "📋"; 
+            font-size: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #22d3ee, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* Gradient Buttons - Matching Index Continue Button */
+        .btn {
+            padding: 0.75rem 1.25rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59,130,246,0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, #64748b, #475569);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(100,116,139,0.5);
+        }
+
+        .btn-primary::before { content: "📥"; }
+        .btn-secondary::before { content: "🔄"; }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid #334155;
+            text-align: left;
+        }
+
+        th {
+            color: #38bdf8; /* cyan accent */
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            background: rgba(15,23,42,0.5);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+        }
+
+        .loading::before {
+            content: "⏳";
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dashboard {
+                padding: 0 1rem;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .main-title {
+                font-size: 1.8rem;
+            }
+
+            /* Stack columns on mobile */
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .analytics {
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 1rem;
+            }
+
+            .card {
+                min-width: 200px;
+                flex-shrink: 0;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .control-buttons {
+                justify-content: center;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(34,197,94,0.5);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast::before {
+            content: "✅";
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header - Matching Index Style -->
+        <div class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M12 14l3-3 3 3-3 3-3-3z"/>
+                </svg>
+                <span>SmartAttend</span>
+            </div>
+            <h1 class="main-title">Admin Dashboard</h1>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+        </div>
+
+        <!-- Main Content - Two Column Layout -->
+        <div class="main-content">
+            <!-- Left Column - Analytics Cards -->
+            <div class="left-column">
+                <div class="analytics">
+                    <div class="card present">
+                        <span class="card-icon"></span>
+                        <h2 id="present-today">0</h2>
+                        <p>Present Today</p>
+                    </div>
+                    <div class="card students">
+                        <span class="card-icon"></span>
+                        <h2 id="total-students">4</h2>
+                        <p>Registered Students</p>
+                    </div>
+                    <div class="card rate">
+                        <span class="card-icon"></span>
+                        <h2 id="attendance-rate">0%</h2>
+                        <p>Attendance Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Attendance Table -->
+            <div class="right-column">
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="section-header">
+                            <span class="section-icon"></span>
+                            <h3 class="section-title">Attendance Records</h3>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="btn btn-secondary" onclick="refreshData()">
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>👤 Student Name</th>
+                                <th>🕐 Check-in Time</th>
+                                <th>✅ Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records">
+                            <tr>
+                                <td colspan="3" class="loading">
+                                    Loading attendance records...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        let lastAttendanceCount = 0;
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Update real-time data
+        function updateDashboard() {
+            // Fetch analytics data
+            fetch('/api/stats')
+                .then(response => response.json())
+                .then(data => {
+                    const currentCount = data.present_today || 0;
+                    
+                    // Check if attendance count increased
+                    if (lastAttendanceCount > 0 && currentCount > lastAttendanceCount) {
+                        showToast('New attendance marked! 🎉');
+                    }
+                    lastAttendanceCount = currentCount;
+                    
+                    document.getElementById('present-today').textContent = currentCount;
+                    document.getElementById('total-students').textContent = data.total_students || 4;
+                    document.getElementById('attendance-rate').textContent = (data.attendance_rate || 0) + '%';
+                })
+                .catch(error => console.log('Stats update error:', error));
+
+            // Fetch attendance records  
+            refreshData();
+        }
+
+        function refreshData() {
+            console.log('🔄 Refreshing attendance data...');
+            fetch('/api/recent_attendance')
+                .then(res => {
+                    console.log('📡 API Response status:', res.status);
+                    return res.json();
+                })
+                .then(data => {
+                    console.log('📊 Received data:', data);
+                    console.log('📊 Data length:', data ? data.length : 0);
+                    
+                    const tbody = document.getElementById('records');
+                    tbody.innerHTML = '';
+                    if (data && data.length > 0) {
+                        data.forEach(row => {
+                            console.log('📝 Processing row:', row);
+                            // Use formatted_time from backend, or check_in_time, or fallback to formatting timestamp
+                            let timestamp;
+                            if (row.formatted_time) {
+                                timestamp = row.formatted_time;
+                                console.log('✅ Using formatted_time:', timestamp);
+                            } else if (row.check_in_time) {
+                                timestamp = row.check_in_time;
+                                console.log('✅ Using check_in_time:', timestamp);
+                            } else if (row.timestamp) {
+                                // If we have to use raw timestamp, format it properly
+                                const date = new Date(row.timestamp);
+                                timestamp = date.toLocaleTimeString('en-US', { 
+                                    hour: 'numeric', 
+                                    minute: '2-digit', 
+                                    hour12: true 
+                                });
+                                console.log('✅ Formatted timestamp:', timestamp);
+                            } else {
+                                timestamp = 'Unknown time';
+                                console.log('⚠️ No timestamp found');
+                            }
+                            
+                            const status = row.status || 'Present';
+                            tbody.innerHTML += `
+                                <tr>
+                                    <td>${row.name || 'Unknown'}</td>
+                                    <td>${timestamp}</td>
+                                    <td><span style="color: #22c55e; font-weight: 500;">${status}</span></td>
+                                </tr>
+                            `;
+                        });
+                        console.log('✅ Successfully displayed', data.length, 'records');
+                    } else {
+                        console.log('⚠️ No data received or empty array');
+                        tbody.innerHTML = '<tr><td colspan="3" class="loading">No records found for today</td></tr>';
+                    }
+                })
+                .catch(error => {
+                    console.error('❌ Attendance fetch error:', error);
+                    document.getElementById('records').innerHTML = 
+                        '<tr><td colspan="3" class="loading">Error loading attendance records</td></tr>';
+                });
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDashboard();
+            // Refresh every 10 seconds for more real-time updates
+            setInterval(updateDashboard, 10000);
+        });
+    </script>
+</body>
+</html>

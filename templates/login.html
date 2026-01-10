@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Admin Login - Face Recognition Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .login-title {
+            color: #4f46e5;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .login-subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc2626;
+            font-size: 0.9rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #4f46e5;
+        }
+
+        .security-note {
+            background: #f0f9ff;
+            color: #0369a1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            color: #374151;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-title">🔐 System Login</div>
+        <div class="login-subtitle">Access the face recognition attendance system</div>
+        
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
+        
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label for="user_type">👥 User Type</label>
+                <select id="user_type" name="user_type" required onchange="toggleLoginFields()">
+                    <option value="student">🎓 Student</option>
+                    <option value="admin">�‍💼 Administrator</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="username" id="username-label">🎓 Student Name</label>
+                <input type="text" id="username" name="username" required 
+                       placeholder="Enter your name" autocomplete="username">
+            </div>
+            
+            <div class="form-group" id="password-group" style="display: none;">
+                <label for="password">🔑 Password</label>
+                <input type="password" id="password" name="password" 
+                       placeholder="Enter admin password" autocomplete="current-password">
+            </div>
+            
+            <button type="submit" class="login-btn">
+                🚀 Sign In
+            </button>
+        </form>
+        
+        <a href="{{ url_for('index') }}" class="back-link">
+            ← Back to Home
+        </a>
+        
+        <div class="security-note">
+            🛡️ <strong>Login Instructions:</strong><br>
+            <strong>Students:</strong> Enter your name to access camera feed<br>
+            <strong>Admin:</strong> Username: admin, Password: admin123
+        </div>
+    </div>
+
+    <script>
+        function toggleLoginFields() {
+            const userType = document.getElementById('user_type').value;
+            const passwordGroup = document.getElementById('password-group');
+            const passwordField = document.getElementById('password');
+            const usernameLabel = document.getElementById('username-label');
+            const usernameField = document.getElementById('username');
+            
+            if (userType === 'admin') {
+                passwordGroup.style.display = 'block';
+                passwordField.required = true;
+                usernameLabel.textContent = '👤 Username';
+                usernameField.placeholder = 'Enter admin username';
+            } else {
+                passwordGroup.style.display = 'none';
+                passwordField.required = false;
+                usernameLabel.textContent = '🎓 Student Name';
+                usernameField.placeholder = 'Enter your name';
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', toggleLoginFields);
+    </script>
+</body>
+</html>

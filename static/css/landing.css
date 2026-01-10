@@ -1,0 +1,310 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body and Background */
+body {
+  font-family: 'Inter', sans-serif;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: #e0e6f1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animated Background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3), transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3), transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3), transparent 50%);
+  animation: backgroundShift 20s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes backgroundShift {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(5deg); }
+}
+
+/* Core Container */
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Landing Page Wrapper */
+.landing-page {
+  width: 100%;
+  max-width: 480px;
+  animation: slideInUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Header Section */
+.header-section {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  color: #fff;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.logo::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(45deg, rgba(66, 153, 225, 0.2), rgba(72, 187, 120, 0.2));
+  filter: blur(20px);
+  border-radius: 50%;
+  animation: pulse 3s ease-in-out infinite;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+.logo i {
+  font-size: 3rem;
+  color: #5ac568;
+  background: linear-gradient(135deg, #4299e1, #48bb78);
+  padding: 1rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 30px rgba(66, 153, 225, 0.4);
+  animation: iconFloat 6s ease-in-out infinite;
+}
+
+.logo h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #ffffff, #d1d5db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #f0f4f8;
+  margin-top: 0.5rem;
+  user-select: none;
+}
+
+/* Form Card */
+.form-card {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 2.5rem 3rem;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.form-card:hover {
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+  transform: translateY(-6px);
+}
+
+/* Card Header */
+.card-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: #f0f4f8;
+  user-select: none;
+}
+
+.card-header i {
+  font-size: 3rem;
+  color: #48bb78;
+  background: rgba(72, 187, 120, 0.3);
+  padding: 1rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+  box-shadow: 0 10px 30px rgba(72, 187, 120, 0.3);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.card-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff 0%, #d1d5db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card-header p {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #d0d7e2;
+}
+
+/* Form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Input Groups */
+.input-group,
+.select-group {
+  width: 100%;
+  position: relative;
+}
+
+.input-wrapper,
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper i,
+.select-wrapper i {
+  position: absolute;
+  left: 1rem;
+  color: #9fbb96;
+  z-index: 10;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  border-radius: 18px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.85);
+  color: #222222;
+  transition: box-shadow 0.3s ease;
+  outline-offset: 2px;
+}
+
+input[type="text"]::placeholder,
+select option:first-child {
+  color: #9fbb96;
+  font-weight: 400;
+}
+
+input[type="text"]:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.6);
+  outline: none;
+}
+
+input[type="text"]:focus + i,
+select:focus + i {
+  color: #48bb78;
+  transform: scale(1.2);
+}
+
+/* Submit Button */
+.submit-btn {
+  background: linear-gradient(90deg, #4299e1, #48bb78);
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 1.25rem;
+  padding: 1.25rem 0;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 6px 20px rgba(72, 187, 120, 0.5);
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+  width: 100%;
+  min-height: 50px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(90deg, #3c89d0, #3eb667);
+  box-shadow: 0 8px 28px rgba(72, 187, 120, 0.7);
+  transform: translateY(-4px);
+}
+
+.submit-btn:disabled {
+  background: rgba(72, 187, 120, 0.6);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.submit-btn i {
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.submit-btn:hover i {
+  transform: translateX(5px);
+}
+
+/* Animations */
+@keyframes slideInUp {
+  0% { opacity: 0; transform: translateY(50px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .landing-page {
+    padding: 1rem;
+  }
+
+  .logo h1 {
+    font-size: 2rem;
+  }
+
+  .card-header h2 {
+    font-size: 1.5rem;
+  }
+
+  input[type="text"], select {
+    font-size: 1rem;
+    padding: 0.75rem 1rem 0.75rem 3rem;
+  }
+
+  .submit-btn {
+    font-size: 1.1rem;
+  }
+}
